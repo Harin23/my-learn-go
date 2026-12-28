@@ -65,7 +65,7 @@ Do them in order, because each module builds on the ones before it.
 
 Tick a box when the unit has a passing score **and** you can do its exit criteria.
 
-- [ ] Setup
+- [x] Setup
 - [ ] Module 1: Hello, values
 - [ ] Module 2: Flow and functions
 - [ ] Module 3: Slices, maps and strings
