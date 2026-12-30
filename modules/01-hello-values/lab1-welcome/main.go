@@ -1,14 +1,17 @@
 package main
 
 import (
-	"fmt"
+	"fmt";
+	"strings";
 )
 
 // Greeting returns "Welcome to the Gopher Arcade, Ada!" for the name "Ada".
 // If name is empty, greet "player one" instead.
 func Greeting(name string) string {
-	// TODO
-	return ""
+	if name == "" {
+		name = "player one"
+	}
+	return "Welcome to the Gopher Arcade, " + name + "!"
 }
 
 // Marquee returns the title in upper case inside a box of stars. The box is
@@ -19,18 +22,18 @@ func Greeting(name string) string {
 //	***************
 //
 // Titles only use plain English letters, so len is safe here.
+// note: len counts bytes and some non alphabetical ascii chars/runes take more than 1 byte
 func Marquee(title string) string {
-	// TODO: strings.Repeat and strings.ToUpper will help. You'll need to add
-	// "strings" to the import list above.
-	return ""
+	line := strings.Repeat("*", len(title)+ 4)
+	return line + "\n" + "* " + strings.ToUpper(title) + " *\n" + line
 }
 
 // PlayerCard returns a line like this one (the balance always has 2 decimals):
 //
 //	Ada | level 3 | $1.50 | vip: true
 func PlayerCard(name string, level int, dollars float64, vip bool) string {
-	// TODO
-	return ""
+	separator := " | "
+	return fmt.Sprintf("%s%slevel %d%s$%.2f%svip: %t", name, separator, level, separator, dollars, separator, vip )
 }
 
 func main() {
