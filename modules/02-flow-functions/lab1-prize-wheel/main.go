@@ -13,21 +13,37 @@ import (
 //	100 to 499                        5 tickets
 //	anything lower                    0 tickets
 func TicketsFor(score int) (tickets int, jackpot bool) {
-	// TODO
-	return 0, false
+	switch {
+		case score < 100:
+			return 0, false
+		case score % 777 == 0:
+			return 100, true
+		case score >= 1000:
+			return 25, false
+		case score >= 500:
+			return 12, false
+		default:
+			return 5, false
+	}
 }
 
 // Countdown returns "3... 2... 1... GO!" when from is 3, and just "GO!" when
 // from is 0.
 func Countdown(from int) string {
-	// TODO
-	return ""
+	message := "GO!"
+	for i := 1; i <= from; i++{
+		message = fmt.Sprintf("%d... ", i) + message
+	}
+	return message
 }
 
 // TotalTickets adds up all the payouts. With no payouts, the total is 0.
 func TotalTickets(payouts ...int) int {
-	// TODO
-	return 0
+	total := 0
+	for _, payout := range payouts {
+		total += payout
+	}
+	return total
 }
 
 func main() {
