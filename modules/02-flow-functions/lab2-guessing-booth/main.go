@@ -14,12 +14,12 @@ const maxGuesses = 5
 // "too high" or "correct", and correct is true only for the right number.
 func Judge(secret, guess int) (hint string, correct bool) {
 	switch {
-		case guess > secret:
-			return "too high", false
-		case guess < secret:
-			return "too low", false
-		default:
-			return "correct", true
+	case guess > secret:
+		return "too high", false
+	case guess < secret:
+		return "too low", false
+	default:
+		return "correct", true
 	}
 }
 
@@ -33,7 +33,7 @@ func Play(secret int, guesses ...int) (used int, won bool) {
 		}
 		_, correct := Judge(secret, guess)
 		if correct == true {
-			return i+1, true
+			return i + 1, true
 		}
 	}
 	return len(guesses), false
@@ -46,7 +46,7 @@ func NewCounter() func() int {
 	return func() int {
 		count += 1
 		return count
- 	}
+	}
 }
 
 // RunRound logs "lights on", runs play, then logs "lights off". The lights must

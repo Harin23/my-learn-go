@@ -14,16 +14,16 @@ import (
 //	anything lower                    0 tickets
 func TicketsFor(score int) (tickets int, jackpot bool) {
 	switch {
-		case score < 100:
-			return 0, false
-		case score % 777 == 0:
-			return 100, true
-		case score >= 1000:
-			return 25, false
-		case score >= 500:
-			return 12, false
-		default:
-			return 5, false
+	case score < 100:
+		return 0, false
+	case score%777 == 0:
+		return 100, true
+	case score >= 1000:
+		return 25, false
+	case score >= 500:
+		return 12, false
+	default:
+		return 5, false
 	}
 }
 
@@ -31,7 +31,7 @@ func TicketsFor(score int) (tickets int, jackpot bool) {
 // from is 0.
 func Countdown(from int) string {
 	message := "GO!"
-	for i := 1; i <= from; i++{
+	for i := 1; i <= from; i++ {
 		message = fmt.Sprintf("%d... ", i) + message
 	}
 	return message
