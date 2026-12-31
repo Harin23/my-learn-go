@@ -67,7 +67,7 @@ Tick a box when the unit has a passing score **and** you can do its exit criteri
 
 - [x] Setup
 - [x] Module 1: Hello, values
-- [ ] Module 2: Flow and functions
+- [x] Module 2: Flow and functions
 - [ ] Module 3: Slices, maps and strings
 - [ ] **Project 1: Score Report**
 - [ ] Module 4: Structs, methods and pointers
