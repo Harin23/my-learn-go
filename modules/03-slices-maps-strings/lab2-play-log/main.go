@@ -1,21 +1,33 @@
 package main
 
 import (
-	"fmt"
+	"fmt";
+	"maps";
+	"slices";
+	// "strings";
 )
 
 // CountPlays counts how often each game appears in the log. It always returns a
 // map you can write to, even for an empty log.
 func CountPlays(log []string) map[string]int {
-	// TODO
-	return nil
+	counts := map[string]int{}
+
+	for _, game := range log{
+		counts[game]++
+	}
+
+	return counts
 }
 
 // MostPlayed returns the game with the highest count. If games are tied, the one
 // that comes first alphabetically wins. ok is false if there are no counts.
 func MostPlayed(counts map[string]int) (game string, ok bool) {
-	// TODO
-	return "", false
+	if len(counts) == 0{
+		return "", false
+	}
+
+	slices.SortFunc(maps.Keys(counts), func(a, b string) int {return counts[a] - counts[b]})
+	return counts[keys[0]], true
 }
 
 // Initials returns a three-character score tag: the first three characters of
@@ -23,8 +35,18 @@ func MostPlayed(counts map[string]int) (game string, ok bool) {
 //
 //	"gopher" -> "GOP"    "Bo" -> "BO-"    "åsa" -> "ÅSA"    "" -> "---"
 func Initials(name string) string {
-	// TODO
-	return ""
+	nameRunes := []rune(string.TrimSpace(name))
+	length = len(name)
+	factor := 'A' - 'a'
+	intials := ""
+	for i := range 3 {
+		if(i < length) {
+			initials += string(nameRunes[i] + factor)
+		}
+		initials += "_"
+	}
+
+	return initials
 }
 
 func main() {
