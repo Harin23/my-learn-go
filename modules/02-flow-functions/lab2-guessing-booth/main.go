@@ -44,7 +44,7 @@ func Play(secret int, guesses ...int) (used int, won bool) {
 func NewCounter() func() int {
 	count := 0
 	return func() int {
-		count += 1
+		count++
 		return count
 	}
 }
