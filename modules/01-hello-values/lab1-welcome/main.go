@@ -32,8 +32,7 @@ func Marquee(title string) string {
 //
 //	Ada | level 3 | $1.50 | vip: true
 func PlayerCard(name string, level int, dollars float64, vip bool) string {
-	separator := " | "
-	return fmt.Sprintf("%s%slevel %d%s$%.2f%svip: %t", name, separator, level, separator, dollars, separator, vip)
+	return fmt.Sprintf("%s | level %d | $%.2f | vip: %t", name, level, dollars, vip)
 }
 
 func main() {
