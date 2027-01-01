@@ -2,8 +2,8 @@
   "unit": "01",
   "title": "Hello, values",
   "auto": 70,
-  "review": null,
+  "review": 24,
   "tests_passed": 6,
   "tests": 6,
-  "graded": "2026-12-30 16:21"
+  "graded": "2027-01-01 12:18"
 }
