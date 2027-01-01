@@ -3,16 +3,16 @@ package main
 import "fmt"
 
 // TODO: add a constant for the price of a token, in cents.
-const CENTS_PER_TOKEN = 25
+const centsPerToken = 25
 
 // TokensFor returns how many whole tokens you can buy with this many cents.
 func TokensFor(cents int) int {
-	return cents / CENTS_PER_TOKEN
+	return cents / centsPerToken
 }
 
 // Change returns the cents left over after buying as many tokens as possible.
 func Change(cents int) int {
-	return cents % CENTS_PER_TOKEN
+	return cents % centsPerToken
 }
 
 // AverageScore returns total divided by games, with decimals: 7 over 2 games is
