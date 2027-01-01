@@ -32,7 +32,7 @@ func Play(secret int, guesses ...int) (used int, won bool) {
 			return i, false
 		}
 		_, correct := Judge(secret, guess)
-		if correct == true {
+		if correct {
 			return i + 1, true
 		}
 	}
