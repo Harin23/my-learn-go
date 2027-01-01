@@ -13,3 +13,4 @@ Your answer: try/finally runs at the block level. It runs soon as that block fin
 **3. `NewCounter` returns a function that remembers `n` after `NewCounter` has finished. Where does `n` live, and would two counters share it?**
 
 Your answer: it lives in the scope of that initialization of that counter. So on the heap for that function it would be in that counter's scope. Any new initializations of counter would have their own state on the memory heap independently.
+The compilor sees that it outlives NewCounter. so it ensures that compiled code puts that var directly on the heap instead of inside the NewCounter's stack frame to ensure it survives.
