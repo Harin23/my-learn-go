@@ -2,7 +2,6 @@ package main
 
 import "fmt"
 
-// TODO: add a constant for the price of a token, in cents.
 const centsPerToken = 25
 
 // TokensFor returns how many whole tokens you can buy with this many cents.
